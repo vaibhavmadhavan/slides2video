@@ -161,7 +161,15 @@ camera: [{beat: 0, move: WIDE}, {beat: 3, move: CLOSE-UP, target: term_social}]
 objects:
   - id: eq
     latex: 'v_{i,t+1} = \alpha v_{i,t} + \beta(p_{i,t}-x_{i,t}) + \gamma(l_{i,t}-x_{i,t}) + \delta(g_t-x_{i,t})'
-    split: [lhs, term_inertia, term_cognitive, term_social, term_global]
+    parts:
+      - {id: lhs, tex: 'v_{i,t+1} ='}
+      - {id: term_inertia, tex: '\alpha v_{i,t}'}
+      - {id: p1, tex: '+'}
+      - {id: term_cognitive, tex: '\beta(p_{i,t}-x_{i,t})'}
+      - {id: p2, tex: '+'}
+      - {id: term_social, tex: '\gamma(l_{i,t}-x_{i,t})'}
+      - {id: p3, tex: '+'}
+      - {id: term_global, tex: '\delta(g_t-x_{i,t})'}
 beats:
   - text: "Each particle updates its velocity using four ingredients."
     do: [{write: eq}]
@@ -169,7 +177,7 @@ beats:
     do: [{highlight: term_inertia, label: "inertia"}]
 ```
 
-Templates turn verbs (`write`, `highlight`, `transform`, `fade_in`, `step`, `zoom_image`, `plot`, `indicate`) into Manim calls and fit run times to beat durations. A typical spec is 30-80 lines, about 0.5-2k tokens, compared with 3-8k for free Manim code and its debugging.
+Templates turn verbs (`write`, `highlight`, `transform`, `fade_in`, `step`, `zoom_image`, `plot`, `indicate`) into Manim calls and fit run times to beat durations. A typical spec is 30-80 lines, about 0.5-2k tokens, compared with 3-8k for free Manim code and its debugging. Full verb list, scene types, camera rules and lint thresholds: `scene_catalogue.md`.
 
 ## 7. Token budget (estimates, to be measured in the pilot)
 

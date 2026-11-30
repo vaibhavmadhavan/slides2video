@@ -120,6 +120,8 @@ MacBook with Apple M5, 32 GB unified memory, ~20 GB free disk.
 | Ollama (optional) | v2 local stages | one model loaded at a time |
  
 ## 6. Data contracts
+
+Key fields only. Full definitions, IDs, extra files and cache keys: `data_contracts.md`.
  
 | File | Producer | Consumer | Key fields |
 |---|---|---|---|
