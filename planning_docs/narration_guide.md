@@ -7,7 +7,7 @@ Companion to requirements F15-F21 and `agentic_plan.md` S4-S5. The scriptwriter 
 - A beat is one sentence or clause: one idea, spoken while one visual change happens (or one deliberate hold).
 - 6-22 words per beat; hard maximum 30. At Kokoro's default speed that is about 2.5-8 s.
 - 3-12 beats per scene; a scene runs 20-90 s.
-- Target pace is about 155 words per minute. Kokoro at speed 1.0 runs at roughly 150-175 wpm; M1 measures the real figure and this guide is updated.
+- Kokoro (`af_heart`, speed 1.0) speaks about 190-200 words per minute (199 measured over 210 beats of the first real deck). A 12-word beat is about 4 s, so give busy visual moments longer beats rather than more short ones.
 - Pauses are added by code (0.25 s between beats, 0.6 s at scene end). Do not write "…" or pause markers.
 
 ## 2. Writing for the visual

@@ -1,0 +1,510 @@
+# Local repair evaluation set (evaluation.md §6, agentic_plan.md §10): 10 valid specs, each with one seeded
+# break. A model passes a task when its first reply validates and keeps every object and beat id.
+# Regenerate only if the spec format changes, and then re-run `s2v eval local-repair` for each model.
+tasks:
+- id: r01_unknown_verb
+  break: unknown verb
+  first_error: 'schema beats/0/do/0: Additional properties are not allowed (''fade'' was unexpected)'
+  spec:
+    schema_version: 1
+    scene: t_diagram
+    type: diagram
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: a
+      kind: node
+      label: Evaluate
+      shape: box
+      pos:
+      - -4
+      - 0
+    - id: b
+      kind: node
+      label: Update
+      shape: box
+      pos:
+      - 0
+      - 0
+    - id: c
+      kind: node
+      label: Move
+      shape: round
+      pos:
+      - 4
+      - 0
+    - id: ab
+      kind: edge
+      from: a
+      to: b
+      directed: true
+    - id: bc
+      kind: edge
+      from: b
+      to: c
+      directed: true
+      label: then
+    beats:
+    - id: t_diagram.b00
+      text: The first idea appears on screen right now.
+      do:
+      - fade: a
+    - id: t_diagram.b01
+      text: A second idea joins the first one here.
+      do:
+      - fade_in: b
+      - connect: ab
+        with_prev: true
+    - id: t_diagram.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - fade_in: c
+      - connect: bc
+      - highlight:
+          target: c
+          style: box
+- id: r02_verb_not_for_type
+  break: verb not allowed for type
+  first_error: 'beat t_comp.b00 action 2: verb plot is not allowed in comparison'
+  spec:
+    schema_version: 1
+    scene: t_comp
+    type: comparison
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: left
+      kind: bullets
+      title: Gradient descent
+      position: left
+      items:
+      - id: l1
+        text: Needs a gradient
+      - id: l2
+        text: One point at a time
+    - id: right
+      kind: bullets
+      title: Swarm
+      position: right
+      items:
+      - id: r1
+        text: No gradient needed
+      - id: r2
+        text: Many points at once
+    beats:
+    - id: t_comp.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: left
+      - write: right
+        with_prev: true
+      - plot: left
+    - id: t_comp.b01
+      text: A second idea joins the first one here.
+      do:
+      - reveal:
+          target: left
+          part: item:0
+      - reveal:
+          target: right
+          part: item:0
+    - id: t_comp.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - reveal:
+          target: left
+          part: item:1
+      - reveal:
+          target: right
+          part: item:1
+    layout: comparison
+- id: r03_unknown_target
+  break: action targets a missing object
+  first_error: 'L6 beat t_plot.b01 action 0: unknown id ''curv'''
+  spec:
+    schema_version: 1
+    scene: t_plot
+    type: plot
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: ax
+      kind: axes
+      x_range:
+      - -3
+      - 3
+      - 1
+      y_range:
+      - 0
+      - 9
+      - 3
+      x_label: x
+      y_label: loss
+      position: body
+    - id: curve
+      kind: graph
+      axes: ax
+      fn: x**2
+      color: accent1
+    - id: dot
+      kind: tracker
+      axes: ax
+      'on': curve
+      from: -2.5
+      to: 0
+    beats:
+    - id: t_plot.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: ax
+    - id: t_plot.b01
+      text: A second idea joins the first one here.
+      do:
+      - plot: curv
+    - id: t_plot.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - set_value:
+          target: dot
+          value: 0
+- id: r04_bad_palette
+  break: colour is not a palette role
+  first_error: 'schema objects/1/color: ''red'' is not one of [''text'', ''muted'', ''accent1'', ''accent2'', ''accent3'',
+    ''accent4'', ''accent5'', ''highlight'', ''background'']'
+  spec:
+    schema_version: 1
+    scene: t_plot
+    type: plot
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: ax
+      kind: axes
+      x_range:
+      - -3
+      - 3
+      - 1
+      y_range:
+      - 0
+      - 9
+      - 3
+      x_label: x
+      y_label: loss
+      position: body
+    - id: curve
+      kind: graph
+      axes: ax
+      fn: x**2
+      color: red
+    - id: dot
+      kind: tracker
+      axes: ax
+      'on': curve
+      from: -2.5
+      to: 0
+    beats:
+    - id: t_plot.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: ax
+    - id: t_plot.b01
+      text: A second idea joins the first one here.
+      do:
+      - plot: curve
+    - id: t_plot.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - set_value:
+          target: dot
+          value: 0
+- id: r05_bad_anchor
+  break: unknown anchor
+  first_error: 'schema objects/0/position: ''center'' is not valid under any of the given schemas'
+  spec:
+    schema_version: 1
+    scene: t_table
+    type: table_build
+    slides:
+    - 5
+    camera: []
+    objects:
+    - id: tbl
+      kind: table
+      header:
+      - Parameter
+      - Typical
+      rows:
+      - - w
+        - '0.7'
+      - - c1
+        - '1.5'
+      position: center
+    beats:
+    - id: t_table.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: tbl
+    - id: t_table.b01
+      text: A second idea joins the first one here.
+      do:
+      - highlight:
+          target: tbl
+          style: box
+    - id: t_table.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - hold: null
+- id: r06_edge_unknown_node
+  break: edge refers to a missing node
+  first_error: 'L6 ab: to refers to unknown object bb'
+  spec:
+    schema_version: 1
+    scene: t_diagram
+    type: diagram
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: a
+      kind: node
+      label: Evaluate
+      shape: box
+      pos:
+      - -4
+      - 0
+    - id: b
+      kind: node
+      label: Update
+      shape: box
+      pos:
+      - 0
+      - 0
+    - id: c
+      kind: node
+      label: Move
+      shape: round
+      pos:
+      - 4
+      - 0
+    - id: ab
+      kind: edge
+      from: a
+      to: bb
+      directed: true
+    - id: bc
+      kind: edge
+      from: b
+      to: c
+      directed: true
+      label: then
+    beats:
+    - id: t_diagram.b00
+      text: The first idea appears on screen right now.
+      do:
+      - fade_in: a
+    - id: t_diagram.b01
+      text: A second idea joins the first one here.
+      do:
+      - fade_in: b
+      - connect: ab
+        with_prev: true
+    - id: t_diagram.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - fade_in: c
+      - connect: bc
+      - highlight:
+          target: c
+          style: box
+- id: r07_duplicate_id
+  break: duplicate id
+  first_error: id i1 is used 2 times
+  spec:
+    schema_version: 1
+    scene: t_bullets
+    type: bullet_build
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: list
+      kind: bullets
+      position: body
+      items:
+      - id: i1
+        text: Many simple agents
+      - id: i2
+        text: Share what they find
+      - id: i1
+        text: No gradient needed
+    beats:
+    - id: t_bullets.b00
+      text: The first idea appears on screen right now.
+      do:
+      - reveal:
+          target: list
+          part: item:0
+    - id: t_bullets.b01
+      text: A second idea joins the first one here.
+      do:
+      - reveal:
+          target: list
+          part: item:1
+    - id: t_bullets.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - reveal:
+          target: list
+          part: item:2
+- id: r08_bad_camera
+  break: camera move not in vocabulary
+  first_error: 'schema camera/0/move: ''ZOOM'' is not one of [''WIDE'', ''CLOSE-UP'', ''PUSH IN'', ''PULL BACK'', ''PAN'',
+    ''CUT'']'
+  spec:
+    schema_version: 1
+    scene: t_diagram
+    type: diagram
+    slides:
+    - 2
+    camera:
+    - beat: 0
+      move: ZOOM
+    objects:
+    - id: a
+      kind: node
+      label: Evaluate
+      shape: box
+      pos:
+      - -4
+      - 0
+    - id: b
+      kind: node
+      label: Update
+      shape: box
+      pos:
+      - 0
+      - 0
+    - id: c
+      kind: node
+      label: Move
+      shape: round
+      pos:
+      - 4
+      - 0
+    - id: ab
+      kind: edge
+      from: a
+      to: b
+      directed: true
+    - id: bc
+      kind: edge
+      from: b
+      to: c
+      directed: true
+      label: then
+    beats:
+    - id: t_diagram.b00
+      text: The first idea appears on screen right now.
+      do:
+      - fade_in: a
+    - id: t_diagram.b01
+      text: A second idea joins the first one here.
+      do:
+      - fade_in: b
+      - connect: ab
+        with_prev: true
+    - id: t_diagram.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - fade_in: c
+      - connect: bc
+      - highlight:
+          target: c
+          style: box
+- id: r09_missing_field
+  break: required field missing
+  first_error: 'schema objects/0: ''x_range'' is a required property'
+  spec:
+    schema_version: 1
+    scene: t_plot
+    type: plot
+    slides:
+    - 2
+    camera: []
+    objects:
+    - id: ax
+      kind: axes
+      y_range:
+      - 0
+      - 9
+      - 3
+      x_label: x
+      y_label: loss
+      position: body
+    - id: curve
+      kind: graph
+      axes: ax
+      fn: x**2
+      color: accent1
+    - id: dot
+      kind: tracker
+      axes: ax
+      'on': curve
+      from: -2.5
+      to: 0
+    beats:
+    - id: t_plot.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: ax
+    - id: t_plot.b01
+      text: A second idea joins the first one here.
+      do:
+      - plot: curve
+    - id: t_plot.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - set_value:
+          target: dot
+          value: 0
+- id: r10_highlight_style
+  break: unknown highlight style
+  first_error: 'beat t_table.b01 action 0: highlight style must be box, underline or color'
+  spec:
+    schema_version: 1
+    scene: t_table
+    type: table_build
+    slides:
+    - 5
+    camera: []
+    objects:
+    - id: tbl
+      kind: table
+      header:
+      - Parameter
+      - Typical
+      rows:
+      - - w
+        - '0.7'
+      - - c1
+        - '1.5'
+      position: body
+    beats:
+    - id: t_table.b00
+      text: The first idea appears on screen right now.
+      do:
+      - write: tbl
+    - id: t_table.b01
+      text: A second idea joins the first one here.
+      do:
+      - highlight:
+          target: tbl
+          style: glow
+    - id: t_table.b02
+      text: Finally the picture is complete and we pause.
+      do:
+      - hold: null

@@ -22,6 +22,9 @@ tools: Read, Write, Bash
 - Confirm in M1 that the `effort` frontmatter key is honoured for subagents.
 - Permissions: project `.claude/settings.json` allows `Bash(s2v validate:*)`, `Bash(s2v check-script:*)` and `Bash(s2v lint:*)` without prompting. Any other Bash command prompts. Subagents write only inside `work/`.
 
+### Direct calls (`s2v drive`, option B)
+`s2v drive` launches each role without an orchestrator session: `claude -p "Brief: <path>"` with the agent body as `--system-prompt`, the frontmatter's model (or the `model=` tier `s2v` chose) and effort, `--tools Read,Write,Bash`, and only the three validator patterns allowed. `--permission-mode dontAsk` refuses anything else instead of prompting, so a headless call never hangs; refused commands are listed in the metrics note. Measured overhead: about 5k tokens per call, against about 20k for a subagent spawned from an orchestrator session. Usage comes from the CLI's JSON result (§5).
+
 ### Briefs, not chat
 Subagents start cold. The orchestrator's prompt to a subagent is one line:
 
@@ -67,13 +70,13 @@ Repair briefs contain only the spec (or scene code), the error, and the relevant
 
 | Role | Agent | Model / effort | Unit | Reads | Writes | Validator |
 |---|---|---|---|---|---|---|
-| Planner | `s2v-planner` | opus / medium | deck | digest, style.planner, catalogue §1 | `plan.yaml` (no beats) | `s2v validate plan` |
-| Scriptwriter | `s2v-scriptwriter` | sonnet / medium | section | section plan, digest + full notes for its slides, narration guide | `script/<sec>.yaml` | `s2v check-script` |
-| Spec writer | `s2v-specwriter` | sonnet / low-medium | section (model-needed scenes only) | pre-filled specs, beats with durations, slide data, catalogue slices | `specs/<scene>.yaml` | `s2v validate spec` |
+| Planner | `s2v-planner` | sonnet / medium (opus if the validator still fails) | deck | digest, style.planner, catalogue §1 | `plan.yaml` (no beats) | `s2v validate plan` |
+| Scriptwriter | `s2v-scriptwriter` | sonnet / medium | the whole deck, or consecutive sections under `SCRIPT_BATCH_TOKENS` | section plan, digest + full notes for its slides, narration guide | `script/<sec>.yaml` | `s2v check-script` |
+| Spec writer | `s2v-specwriter` | sonnet / low-medium | all model-needed scenes, split under `SPEC_BATCH_TOKENS` | pre-filled specs, beats with durations, slide data, catalogue slices | `specs/<scene>.yaml` | `s2v validate spec` |
 | Spec repair | `s2v-repair` | haiku / low | scene | spec, error, catalogue slice | `specs/<scene>.yaml` | `s2v validate spec` |
 | Custom coder | `s2v-coder` | opus / medium-high | scene | scene plan, beats with durations, slide data, catalogue §2-3, `helpers.pyi` | `scenes/<scene>.py` + spec envelope | `s2v validate custom` |
 | Reviewer | `s2v-reviewer` | sonnet / medium (opus on escalation) | deck (claims), batch of scenes (visual) | added beats + slide text; contact sheets | `review/claims.json`, `review/visual.json` | `s2v validate review` |
-| Fallback reader | `s2v-reader` | sonnet / medium | batch of ≤ 5 flagged slides | slide thumbs + extracted text | `ingest/vision/<slide>.json` | `s2v validate vision` |
+| Fallback reader | `s2v-reader` | sonnet / medium | all flagged slides (≤ 25 per call) | slide thumbs + extracted text | `ingest/vision/<slide>.json` | `s2v validate vision` |
 
 ## 3. Role prompts
 
@@ -198,6 +201,8 @@ Every vision-read equation is listed in `review.md` with the slide crop beside t
 
 This section is the draft of the project `CLAUDE.md` for pipeline sessions. It is installed at M1, once `s2v` exists, so it does not steer build sessions before then.
 
+Since option B, `s2v drive` (§1, Direct calls) is the preferred way to run a deck: it does this whole loop in Python with no orchestrator tokens. The playbook stays for running a deck from a Claude Code session.
+
 ### Session
 - Pipeline sessions run on Sonnet at medium effort (`/model sonnet`). The orchestrator is inside the per-deck budget (30-60k tokens). The Claude Code default for this machine is currently Opus, so switch at the start of each pipeline session.
 - Keep building `s2v` and running decks in separate sessions, so build discussion doesn't use up the pipeline budget.
@@ -240,6 +245,8 @@ F41 and F43 need token counts for each subagent, and N1-N3 need deck totals. Pro
 | `/usage` meter | share of the 5-hour and weekly limits | record before and after each stage as `usage_pct_delta` |
 
 Decide in M1 which source is authoritative. Record cache reads separately from fresh input if the source allows it, because cached tokens weigh differently against limits.
+
+Resolved for `s2v drive`: the CLI's JSON result is authoritative. It gives usage summed over every turn of the call. Budget tokens = input + cache writes + output + 0.1 × cache reads (`config.CACHE_READ_WEIGHT`), because each turn re-reads the whole context from cache at about a tenth of the price. `tokens_in` and `tokens_out` are recorded, and raw cache reads go in the metrics note.
 
 ## 6. Reconciliations with other docs
 

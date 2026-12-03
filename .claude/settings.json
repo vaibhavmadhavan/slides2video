@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(s2v validate:*)",
+      "Bash(s2v check-script:*)",
+      "Bash(s2v lint:*)"
+    ]
+  }
+}

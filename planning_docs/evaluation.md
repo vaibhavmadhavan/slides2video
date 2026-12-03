@@ -40,7 +40,7 @@ The manifest must cover at least once each of: hidden slides (2 decks known), na
 For each Must type (`title`, `section_card`, `bullet_build`, `image_reveal`, `equation_derivation`, `stepper`):
 - 3 fixture specs with fixed beat durations, including one where the default run times overrun and must compress.
 - Pass: zero lint errors, render succeeds at `-ql`, every beat's first visual change within one frame of its beat start (from `timeline.json`).
-- One fixture per type is rendered at 1080p and watched once.
+- One fixture per type is rendered at the final resolution (720p) and watched once.
 
 ## 4. How each target is measured
 
@@ -100,6 +100,15 @@ A fixed set of briefs is used to compare prompt or model changes, and later loca
 
 Run with `s2v eval <set>`. Results go to `evals/<date>-<set>.csv` with tokens and pass rate, so tuning in M7 compares numbers instead of impressions.
 
+Local-model sets (`agentic_plan.md` §10):
+
+| Set | Tasks | Pass measure |
+|---|---|---|
+| `local-repair` | `tests/local_eval/repair_tasks.yaml`: 10 valid specs (plot, diagram, comparison, table, bullets), each with one seeded break (unknown verb, verb not allowed for the type, missing object, bad palette role, bad anchor, missing edge node, duplicate id, bad camera move, missing field, bad highlight style) | the first reply validates and keeps every object and beat id |
+| `local-visual` | `tests/local_eval/visual/tasks.yaml`: contact sheets from reviewed decks, labelled by the Claude reviewer's verdicts (`s2v eval local-visual --build-from <deck>`) | the ok / problem verdict matches the label |
+
+`s2v eval local-repair --model <m>` writes `config/local_eval.json`. A model is used only with ≥ 10 tasks and ≥ 70% passed.
+
 ## 7. M1 pilot protocol
 
 Scope: PSO slide 12 (velocity update) as one `equation_derivation` scene, end to end.
@@ -109,7 +118,7 @@ Questions M1 must answer, recorded in `planning_docs/pilot_report.md`:
 2. Whether the `effort` key in subagent frontmatter is honoured, and whether `tools` accepts command patterns.
 3. Kokoro words per minute at speed 1.0 for the chosen voice, and how it handles Greek letter names, numbers and acronyms.
 4. Kokoro leading and trailing silence, and the trim threshold that removes it cleanly.
-5. Render time per scene at `-ql` and at 1080p30, and peak memory.
+5. Render time per scene at `-ql` and at the final 720p30, and peak memory.
 6. Whether the spec format expresses the scene without awkward workarounds.
 7. Actual tokens per stage compared with `agentic_plan.md` §7.
 

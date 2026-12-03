@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "LintIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "beat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beat"
+        },
+        "objects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "autofix": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Autofix"
+        }
+      },
+      "required": [
+        "rule",
+        "severity"
+      ],
+      "title": "LintIssue",
+      "type": "object"
+    },
+    "TimingEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "beat": {
+          "title": "Beat",
+          "type": "string"
+        },
+        "needed": {
+          "title": "Needed",
+          "type": "number"
+        },
+        "available": {
+          "title": "Available",
+          "type": "number"
+        }
+      },
+      "required": [
+        "beat",
+        "needed",
+        "available"
+      ],
+      "title": "TimingEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "scene": {
+      "title": "Scene",
+      "type": "string"
+    },
+    "spec_hash": {
+      "title": "Spec Hash",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "issues": {
+      "items": {
+        "$ref": "#/$defs/LintIssue"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "timing": {
+      "items": {
+        "$ref": "#/$defs/TimingEntry"
+      },
+      "title": "Timing",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scene",
+    "spec_hash",
+    "passed"
+  ],
+  "title": "LintReport",
+  "type": "object"
+}

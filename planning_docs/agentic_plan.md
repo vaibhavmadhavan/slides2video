@@ -70,7 +70,7 @@ Measured on 10 PPTX decks (321 slides): about 15% flagged by code, about 25% of 
 
 Builds `digest.md`: per slide, title, ≤3 bullet summaries, equation LaTeX, notes excerpt, flags, step group. Target: about 150 tokens per slide. The planner reads this, not `deck.json`.
 
-### S3 Plan (Opus, medium effort) → Gate 1
+### S3 Plan (Sonnet, medium effort; Opus if the validator still fails) → Gate 1
 
 Input: `digest.md`, `style.yaml`, scene-type catalogue.
 
@@ -91,7 +91,7 @@ Fills `beats:` in each scene. A beat is one sentence or clause, which is the uni
 - Uses speaker notes where present, rewritten for listening.
 - Plain language, and no prerequisites taught.
 - Each beat is tagged `source: slide` or `source: added`. Added beats are listed for review in S8.
-- One subagent call per section of about 10 scenes. Input is only that section's digest and plan.
+- One call for the whole deck, or for consecutive groups of sections (halves, thirds) when the slide content would exceed `SCRIPT_BATCH_TOKENS` (option B, status.md §3). Input is the plan excerpt and full slide content for those sections.
 
 ### S5 Voice (Kokoro, local, zero tokens)
 
@@ -132,7 +132,7 @@ Escalate to Opus only if Sonnet flags a conceptual error it cannot resolve.
 
 ### S9 Final render and assemble (code) → Gate 2
 
-- Re-render approved scenes at 1080p.
+- Re-render approved scenes at the final resolution (720p30 by default).
 - Concatenate clips, place each beat's audio at its scheduled offset, pad automatically (fixes genmanim's manual padding step).
 - Optional music bed, ducked under voice.
 - Output `video.mp4`, `chapters.txt` (scene → slide numbers) and `review.md` (added claims, unverified items).
@@ -141,13 +141,13 @@ Escalate to Opus only if Sonnet flags a conceptual error it cannot resolve.
 
 | Role | Model | Effort | Calls per 60-slide deck | Reads | Writes |
 |---|---|---|---|---|---|
-| Orchestrator | Sonnet | medium | the session | command outputs, short reports | commands |
-| Planner | Opus | medium | 1 (+1 revision) | digest.md, style.yaml, catalogue | plan.yaml |
-| Scriptwriter | Sonnet | medium | 1 per section (~5) | section digest + plan | beats |
-| Spec writer | Sonnet (Haiku for schema repair) | low-medium | 1 per section | section plan + beats + durations | specs |
+| Orchestrator | none: `s2v drive` (Python) | - | - | - | launches each role as a direct `claude -p` call |
+| Planner | Sonnet (Opus on failure) | medium | 1 (+1 revision) | digest.md, style.yaml, catalogue | plan.yaml |
+| Scriptwriter | Sonnet | medium | 1-2 per deck | plan + full slide content | beats |
+| Spec writer | Sonnet (Haiku for schema repair) | low-medium | 1-2 per deck | section plan + beats + durations | specs |
 | Custom coder | Opus | medium-high | ~0-5 scenes | one scene brief + helpers API | Manim class |
 | Reviewer | Sonnet (Opus on escalation) | medium | 1-2 | added-claims list, flagged contact sheets | review notes |
-| Fallback reader | Sonnet | medium | flagged slides only | slide image | LaTeX / text |
+| Fallback reader | Sonnet | medium | 1 per deck (flagged slides only, ≤ 25 per call) | slide image | LaTeX / text |
 
 Independence: the reviewer never sees the scriptwriter's reasoning, only its output and the slides.
 
@@ -196,7 +196,7 @@ Per deck, Claude tokens processed by the roles above. Excludes the one-off build
 
 Previous plan for the same cases: 670k-1.24M, 310-690k and 195-390k. PDF input adds roughly 10-110k for vision reading of equations and pays for full narration (no notes).
 
-Hard budgets enforced by the orchestrator: per scene 15k, per deck 400k. If a deck exceeds its budget it stops at the next gate and reports.
+Hard budgets enforced by `s2v`: per scene 60k (repairs and custom code only; raised from 15k when `s2v drive` began counting exact usage, where one repair call is about 20-40k), per deck 400k. If a deck exceeds its budget it stops at the next gate and reports.
 
 ## 8. Escalation and retries
 
@@ -210,11 +210,11 @@ Key = hash(inputs of the stage). Cached: slide images, LaTeX, digest, beat audio
 
 ## 10. Optional local models (v2)
 
-Only for stages where code can check the output and a test shows ≥70% first-try success on 10 tasks:
+Built in `s2v/local.py`; off until a model passes. Only for stages where code can check the output and a test shows ≥70% first-try success on 10 tasks (`s2v eval local-repair|local-visual --model <m>`, results in `config/local_eval.json`; the model is then named in `style.yaml` under `local:`):
 - Spec repair for simple scene types (local coder model).
 - First-pass visual check of contact sheets (qwen3-vl class model).
 
-Keep one Ollama model loaded at a time on 32 GB, and never during 1080p rendering.
+Keep one Ollama model loaded at a time on 32 GB, and never during the final render.
 
 ## 11. Milestones
 

@@ -1,0 +1,26 @@
+schema_version: 1
+video: {width: 1280, height: 720, fps: 30}        # final 720p30; drafts always -ql (480p15)
+palette:
+  background: "#14161B"
+  text: "#ECECEC"
+  muted: "#8A8F98"
+  accent1: "#58C4DD"
+  accent2: "#FFD866"
+  accent3: "#83C167"
+  accent4: "#FC6255"
+  accent5: "#B48EF0"
+  highlight: accent2
+fonts: {text: "Helvetica Neue", mono: "Menlo"}
+sizes: {title: 44, body: 34, equation: 40, label: 28, caption: 24}
+min_sizes: {title: 36, body: 28, equation: 30, label: 24, caption: 22}   # calibrate in M3
+layout: {margin_x: 0.6, margin_y: 0.4, max_words_visible: 60, max_bullets: 6, wrap_chars: 52}
+timing: {beat_pause: 0.25, scene_head: 0.3, scene_tail: 0.6}
+voice:
+  engine: kokoro
+  lang: a                 # a = American, b = British
+  voice: af_heart         # choose in M1
+  speed: 1.0
+  fallback: {engine: say, voice: Samantha}
+audio: {loudnorm: "I=-16:TP=-1.5:LRA=11", trim_silence_db: -50, music: null, music_db: -22}
+planner: {custom_max_fraction: 0.10}
+budgets: {deck_tokens: 400000, scene_tokens: 60000, max_parallel_agents: 3}

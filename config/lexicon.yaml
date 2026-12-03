@@ -1,0 +1,30 @@
+# Global pronunciation lexicon (narration_guide.md §7). Deck entries in work/<deck>/lexicon.yaml override these.
+# Whole-word, case-sensitive. `say` = respelling; `ipa` = Kokoro phonemes. Check each by ear in M1.
+schema_version: 1
+entries:
+  PSO: {say: "P S O"}
+  ReLU: {say: "ray loo"}
+  argmax: {say: "arg max"}
+  argmin: {say: "arg min"}
+  softmax: {say: "soft max"}
+  tanh: {say: "tanch"}
+  sigmoid: {say: "sig moid"}
+  Adam: {say: "Adam"}
+  SGD: {say: "S G D"}
+  MLP: {say: "M L P"}
+  CNN: {say: "C N N"}
+  RNN: {say: "R N N"}
+  LSTM: {say: "L S T M"}
+  GPU: {say: "G P U"}
+  pbest: {say: "p best"}
+  gbest: {say: "g best"}
+  lbest: {say: "l best"}
+  Kokoro: {ipa: "kˈOkəɹO"}
+  # decision trees
+  Gini: {say: "jee nee"}
+  ID3: {say: "I D three"}
+  C4.5: {say: "C four point five"}
+  CART: {say: "cart"}
+  kNN: {say: "K N N"}
+  k-NN: {say: "K N N"}
+  SVM: {say: "S V M"}

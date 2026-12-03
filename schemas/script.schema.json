@@ -1,0 +1,147 @@
+{
+  "$defs": {
+    "LexSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "title": "Word",
+          "type": "string"
+        },
+        "say": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Say"
+        },
+        "ipa": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ipa"
+        }
+      },
+      "required": [
+        "word"
+      ],
+      "title": "LexSuggestion",
+      "type": "object"
+    },
+    "ScriptBeat": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "slide",
+            "added"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "slides": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Slides",
+          "type": "array"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "enum": [
+                "bridge",
+                "intuition",
+                "example",
+                "restatement"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "text",
+        "source"
+      ],
+      "title": "ScriptBeat",
+      "type": "object"
+    },
+    "ScriptScene": {
+      "additionalProperties": false,
+      "properties": {
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/ScriptBeat"
+          },
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "beats"
+      ],
+      "title": "ScriptScene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "section": {
+      "title": "Section",
+      "type": "string"
+    },
+    "scenes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ScriptScene"
+      },
+      "title": "Scenes",
+      "type": "object"
+    },
+    "lexicon_suggestions": {
+      "items": {
+        "$ref": "#/$defs/LexSuggestion"
+      },
+      "title": "Lexicon Suggestions",
+      "type": "array"
+    },
+    "notes_to_operator": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes To Operator",
+      "type": "array"
+    }
+  },
+  "required": [
+    "section",
+    "scenes"
+  ],
+  "title": "Script",
+  "type": "object"
+}

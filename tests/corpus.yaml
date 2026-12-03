@@ -1,0 +1,19 @@
+# Test corpus manifest (evaluation.md §1). The decks are university material: they live in
+# tests/corpus/ (gitignored); only this manifest is committed. Fill in sha256 with `shasum -a 256 <file>`.
+schema_version: 1
+decks:
+  - id: P01
+    file: tests/corpus/pso.pptx
+    kind: pptx
+    slides: 30
+    sha256: null
+    exercises: [omml_equations, step_groups, speaker_notes, acceptance_1]
+  - id: D01
+    file: tests/corpus/ch7.pdf
+    kind: pdf
+    slides: 20
+    sha256: null
+    exercises: [pdf_math_glyphs, vision_equations, acceptance_2]
+# P02-P10, D02-D04, X01-X02: to add. Coverage must include hidden slides, native equations, image-led
+# slides, SmartArt / charts / OLE, step runs, repeated-title runs, Beamer navigation headers, decks with
+# and without speaker notes, and a scanned PDF if one exists.

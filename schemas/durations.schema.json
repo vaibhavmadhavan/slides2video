@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "BeatAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "audio": {
+          "title": "Audio",
+          "type": "string"
+        },
+        "seconds": {
+          "title": "Seconds",
+          "type": "number"
+        },
+        "spoken": {
+          "title": "Spoken",
+          "type": "string"
+        },
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio",
+        "seconds",
+        "spoken",
+        "engine"
+      ],
+      "title": "BeatAudio",
+      "type": "object"
+    },
+    "VoiceInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        },
+        "voice": {
+          "title": "Voice",
+          "type": "string"
+        },
+        "speed": {
+          "title": "Speed",
+          "type": "number"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        }
+      },
+      "required": [
+        "engine",
+        "voice",
+        "speed",
+        "model"
+      ],
+      "title": "VoiceInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "voice": {
+      "$ref": "#/$defs/VoiceInfo"
+    },
+    "beats": {
+      "additionalProperties": {
+        "$ref": "#/$defs/BeatAudio"
+      },
+      "title": "Beats",
+      "type": "object"
+    }
+  },
+  "required": [
+    "voice"
+  ],
+  "title": "Durations",
+  "type": "object"
+}

@@ -1,0 +1,14 @@
+# per-deck workspaces and private test decks (never commit university material)
+work/
+tests/corpus/
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# manim
+media/
+# local Claude settings
+.claude/settings.local.json
+.DS_Store

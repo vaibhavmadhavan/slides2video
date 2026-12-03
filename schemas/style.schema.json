@@ -1,0 +1,429 @@
+{
+  "$defs": {
+    "Audio": {
+      "additionalProperties": false,
+      "properties": {
+        "loudnorm": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "I=-16:TP=-1.5:LRA=11",
+          "title": "Loudnorm"
+        },
+        "trim_silence_db": {
+          "default": -50,
+          "title": "Trim Silence Db",
+          "type": "number"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Music"
+        },
+        "music_db": {
+          "default": -22,
+          "title": "Music Db",
+          "type": "number"
+        }
+      },
+      "title": "Audio",
+      "type": "object"
+    },
+    "Budgets": {
+      "additionalProperties": false,
+      "properties": {
+        "deck_tokens": {
+          "default": 400000,
+          "title": "Deck Tokens",
+          "type": "integer"
+        },
+        "scene_tokens": {
+          "default": 60000,
+          "title": "Scene Tokens",
+          "type": "integer"
+        },
+        "max_parallel_agents": {
+          "default": 3,
+          "title": "Max Parallel Agents",
+          "type": "integer"
+        },
+        "pause_on_usage_limit": {
+          "default": true,
+          "title": "Pause On Usage Limit",
+          "type": "boolean"
+        }
+      },
+      "title": "Budgets",
+      "type": "object"
+    },
+    "Fonts": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "default": "Helvetica Neue",
+          "title": "Text",
+          "type": "string"
+        },
+        "mono": {
+          "default": "Menlo",
+          "title": "Mono",
+          "type": "string"
+        }
+      },
+      "title": "Fonts",
+      "type": "object"
+    },
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "margin_x": {
+          "default": 0.6,
+          "title": "Margin X",
+          "type": "number"
+        },
+        "margin_y": {
+          "default": 0.4,
+          "title": "Margin Y",
+          "type": "number"
+        },
+        "max_words_visible": {
+          "default": 60,
+          "title": "Max Words Visible",
+          "type": "integer"
+        },
+        "max_bullets": {
+          "default": 6,
+          "title": "Max Bullets",
+          "type": "integer"
+        },
+        "wrap_chars": {
+          "default": 52,
+          "title": "Wrap Chars",
+          "type": "integer"
+        }
+      },
+      "title": "Layout",
+      "type": "object"
+    },
+    "Local": {
+      "additionalProperties": false,
+      "description": "Local Ollama models (agentic_plan.md \u00a710). Each is used only after it passed `s2v eval local-*`.",
+      "properties": {
+        "host": {
+          "default": "http://127.0.0.1:11434",
+          "title": "Host",
+          "type": "string"
+        },
+        "repair_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repair Model"
+        },
+        "vision_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vision Model"
+        }
+      },
+      "title": "Local",
+      "type": "object"
+    },
+    "MinSizes": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": 36,
+          "title": "Title",
+          "type": "number"
+        },
+        "body": {
+          "default": 28,
+          "title": "Body",
+          "type": "number"
+        },
+        "equation": {
+          "default": 30,
+          "title": "Equation",
+          "type": "number"
+        },
+        "label": {
+          "default": 24,
+          "title": "Label",
+          "type": "number"
+        },
+        "caption": {
+          "default": 22,
+          "title": "Caption",
+          "type": "number"
+        }
+      },
+      "title": "MinSizes",
+      "type": "object"
+    },
+    "Palette": {
+      "additionalProperties": false,
+      "properties": {
+        "background": {
+          "default": "#14161B",
+          "title": "Background",
+          "type": "string"
+        },
+        "text": {
+          "default": "#ECECEC",
+          "title": "Text",
+          "type": "string"
+        },
+        "muted": {
+          "default": "#8A8F98",
+          "title": "Muted",
+          "type": "string"
+        },
+        "accent1": {
+          "default": "#58C4DD",
+          "title": "Accent1",
+          "type": "string"
+        },
+        "accent2": {
+          "default": "#FFD866",
+          "title": "Accent2",
+          "type": "string"
+        },
+        "accent3": {
+          "default": "#83C167",
+          "title": "Accent3",
+          "type": "string"
+        },
+        "accent4": {
+          "default": "#FC6255",
+          "title": "Accent4",
+          "type": "string"
+        },
+        "accent5": {
+          "default": "#B48EF0",
+          "title": "Accent5",
+          "type": "string"
+        },
+        "highlight": {
+          "default": "accent2",
+          "title": "Highlight",
+          "type": "string"
+        }
+      },
+      "title": "Palette",
+      "type": "object"
+    },
+    "Planner": {
+      "additionalProperties": false,
+      "properties": {
+        "custom_max_fraction": {
+          "default": 0.1,
+          "title": "Custom Max Fraction",
+          "type": "number"
+        }
+      },
+      "title": "Planner",
+      "type": "object"
+    },
+    "Sizes": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": 44,
+          "title": "Title",
+          "type": "number"
+        },
+        "body": {
+          "default": 34,
+          "title": "Body",
+          "type": "number"
+        },
+        "equation": {
+          "default": 40,
+          "title": "Equation",
+          "type": "number"
+        },
+        "label": {
+          "default": 28,
+          "title": "Label",
+          "type": "number"
+        },
+        "caption": {
+          "default": 24,
+          "title": "Caption",
+          "type": "number"
+        }
+      },
+      "title": "Sizes",
+      "type": "object"
+    },
+    "Timing": {
+      "additionalProperties": false,
+      "properties": {
+        "beat_pause": {
+          "default": 0.25,
+          "title": "Beat Pause",
+          "type": "number"
+        },
+        "scene_head": {
+          "default": 0.3,
+          "title": "Scene Head",
+          "type": "number"
+        },
+        "scene_tail": {
+          "default": 0.6,
+          "title": "Scene Tail",
+          "type": "number"
+        }
+      },
+      "title": "Timing",
+      "type": "object"
+    },
+    "Video": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "default": 1280,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "default": 720,
+          "title": "Height",
+          "type": "integer"
+        },
+        "fps": {
+          "default": 30,
+          "title": "Fps",
+          "type": "integer"
+        }
+      },
+      "title": "Video",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "default": "kokoro",
+          "enum": [
+            "kokoro",
+            "say"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "lang": {
+          "default": "a",
+          "title": "Lang",
+          "type": "string"
+        },
+        "voice": {
+          "default": "af_heart",
+          "title": "Voice",
+          "type": "string"
+        },
+        "speed": {
+          "default": 1.0,
+          "title": "Speed",
+          "type": "number"
+        },
+        "fallback": {
+          "$ref": "#/$defs/VoiceFallback"
+        }
+      },
+      "title": "Voice",
+      "type": "object"
+    },
+    "VoiceFallback": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "const": "say",
+          "default": "say",
+          "title": "Engine",
+          "type": "string"
+        },
+        "voice": {
+          "default": "Samantha",
+          "title": "Voice",
+          "type": "string"
+        }
+      },
+      "title": "VoiceFallback",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "video": {
+      "$ref": "#/$defs/Video"
+    },
+    "palette": {
+      "$ref": "#/$defs/Palette"
+    },
+    "fonts": {
+      "$ref": "#/$defs/Fonts"
+    },
+    "sizes": {
+      "$ref": "#/$defs/Sizes"
+    },
+    "min_sizes": {
+      "$ref": "#/$defs/MinSizes"
+    },
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    },
+    "timing": {
+      "$ref": "#/$defs/Timing"
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice"
+    },
+    "audio": {
+      "$ref": "#/$defs/Audio"
+    },
+    "planner": {
+      "$ref": "#/$defs/Planner"
+    },
+    "budgets": {
+      "$ref": "#/$defs/Budgets"
+    },
+    "local": {
+      "$ref": "#/$defs/Local"
+    }
+  },
+  "title": "Style",
+  "type": "object"
+}

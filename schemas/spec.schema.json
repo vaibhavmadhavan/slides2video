@@ -1,0 +1,1095 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "s2v/spec.schema.json",
+  "title": "s2v scene spec",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scene",
+    "type",
+    "slides",
+    "objects",
+    "beats"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "scene": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,40}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "title",
+        "section_card",
+        "bullet_build",
+        "image_reveal",
+        "equation_derivation",
+        "stepper",
+        "table_build",
+        "plot",
+        "diagram",
+        "comparison",
+        "custom",
+        "fallback_slide"
+      ]
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "layout": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "illustrative": {
+      "type": "boolean"
+    },
+    "class": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]{1,60}$"
+    },
+    "brief": {
+      "type": "string"
+    },
+    "continuity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scene",
+              "object"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "scene": {
+                "type": "string"
+              },
+              "object": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+              },
+              "as": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+              }
+            }
+          }
+        },
+        "keep": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "beat",
+          "move"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "beat": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "move": {
+            "type": "string",
+            "enum": [
+              "WIDE",
+              "CLOSE-UP",
+              "PUSH IN",
+              "PULL BACK",
+              "PAN",
+              "CUT"
+            ]
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "run_time": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "bullets",
+              "tex",
+              "image",
+              "table",
+              "axes",
+              "graph",
+              "points",
+              "tracker",
+              "node",
+              "edge",
+              "code",
+              "shape",
+              "group"
+            ]
+          },
+          "position": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "title",
+                  "body",
+                  "left",
+                  "right",
+                  "caption",
+                  "full"
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "next_to"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "next_to": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                  },
+                  "dir": {
+                    "type": "string",
+                    "enum": [
+                      "UP",
+                      "DOWN",
+                      "LEFT",
+                      "RIGHT"
+                    ]
+                  },
+                  "buff": {
+                    "type": "number"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "at"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            ]
+          },
+          "color": {
+            "type": "string",
+            "enum": [
+              "text",
+              "muted",
+              "accent1",
+              "accent2",
+              "accent3",
+              "accent4",
+              "accent5",
+              "highlight",
+              "background"
+            ]
+          },
+          "size": {
+            "type": "string",
+            "enum": [
+              "title",
+              "body",
+              "equation",
+              "label",
+              "caption"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "text"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mono": {
+                  "type": "boolean"
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "text",
+                  "mono"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "bullets"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "items"
+              ],
+              "properties": {
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "text"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "level": {
+                        "type": "integer",
+                        "enum": [
+                          0,
+                          1
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "title",
+                  "items"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "tex"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "latex"
+              ],
+              "properties": {
+                "latex": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "parts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "tex"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                      },
+                      "tex": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "sympy": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "source_eq": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "latex",
+                  "parts",
+                  "sympy",
+                  "source_eq"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "image"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "source"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^(slide:\\d+|image:i\\d+\\.\\d+)$"
+                },
+                "full": {
+                  "type": "boolean"
+                },
+                "regions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "box"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                      },
+                      "box": {
+                        "oneOf": [
+                          {
+                            "type": "array",
+                            "items": {
+                              "type": "number"
+                            },
+                            "minItems": 4,
+                            "maxItems": 4
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[xeti]\\d+\\.\\d+$"
+                          }
+                        ]
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "source",
+                  "full",
+                  "regions"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "table"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [],
+              "properties": {
+                "header": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": [
+                        "string",
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "tex_cells": {
+                  "type": "boolean"
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "header",
+                  "rows",
+                  "columns",
+                  "tex_cells"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "axes"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "x_range",
+                "y_range"
+              ],
+              "properties": {
+                "x_range": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 3
+                },
+                "y_range": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 3
+                },
+                "x_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "y_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "x_range",
+                  "y_range",
+                  "x_label",
+                  "y_label"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "graph"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "axes",
+                "fn"
+              ],
+              "properties": {
+                "axes": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "fn": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "domain": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "axes",
+                  "fn",
+                  "domain"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "points"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "axes",
+                "data"
+              ],
+              "properties": {
+                "axes": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "data": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "axes",
+                  "data"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "tracker"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "axes",
+                "on",
+                "from",
+                "to"
+              ],
+              "properties": {
+                "axes": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "on": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "var": {
+                  "type": "string"
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "axes",
+                  "on",
+                  "var",
+                  "from",
+                  "to"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "node"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "box",
+                    "circle",
+                    "round"
+                  ]
+                },
+                "pos": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "label",
+                  "shape",
+                  "pos"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "edge"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "from",
+                "to"
+              ],
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                },
+                "directed": {
+                  "type": "boolean"
+                },
+                "label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "from",
+                  "to",
+                  "directed",
+                  "label"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "code"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "lines"
+              ],
+              "properties": {
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "lines"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "shape"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "shape"
+              ],
+              "properties": {
+                "shape": {
+                  "type": "string",
+                  "enum": [
+                    "rectangle",
+                    "circle",
+                    "arrow",
+                    "line",
+                    "dot"
+                  ]
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "shape",
+                  "width",
+                  "height",
+                  "to"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "group"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "members"
+              ],
+              "properties": {
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,40}$"
+                  }
+                }
+              },
+              "propertyNames": {
+                "enum": [
+                  "id",
+                  "kind",
+                  "position",
+                  "color",
+                  "size",
+                  "members"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "check": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "init": {
+          "type": "object"
+        },
+        "update": {
+          "type": [
+            "string",
+            "object"
+          ]
+        },
+        "tol": {
+          "type": "number"
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "do"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "do": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "minProperties": 1,
+              "properties": {
+                "write": {},
+                "fade_in": {},
+                "fade_out": {},
+                "highlight": {},
+                "unhighlight": {},
+                "indicate": {},
+                "transform": {},
+                "move": {},
+                "zoom_image": {},
+                "reveal": {},
+                "step": {},
+                "plot": {},
+                "connect": {},
+                "set_value": {},
+                "clear": {},
+                "hold": {},
+                "with_prev": {
+                  "type": "boolean"
+                },
+                "at": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "run_time": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

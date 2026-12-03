@@ -117,7 +117,7 @@ notes: first 40 words of the notes…
 
 ```yaml
 schema_version: 1
-video: {width: 1920, height: 1080, fps: 30}       # drafts always -ql (480p15)
+video: {width: 1280, height: 720, fps: 30}        # final 720p30; drafts always -ql (480p15)
 palette:
   background: "#14161B"
   text: "#ECECEC"

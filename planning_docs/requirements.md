@@ -57,7 +57,7 @@ Companion to `agentic_plan.md`. "Must" items are required for v1; "Should" items
 | F26 | Camera vocabulary: WIDE, CLOSE-UP, PUSH IN, PULL BACK, PAN, CUT | Should |
 | F27 | Custom scenes as Manim classes using `helpers.py`; same lint rules | Must |
 | F28 | Scene that fails after escalation falls back to slide image + narration | Must |
-| F29 | Draft at 480p15; final at 1080p | Must |
+| F29 | Draft at 480p15; final at 720p30 (1080p available in `style.yaml`) | Must |
 | F30 | Contact sheet (4-6 frames) per scene | Must |
  
 ### Review and output
@@ -138,7 +138,7 @@ Key fields only. Full definitions, IDs, extra files and cache keys: `data_contra
  
 ## 7. Acceptance criteria (v1 done)
  
-1. PSO deck (30 slides) and Ch7 PDF (20 pages) each produce a complete 1080p MP4 with narration.
+1. PSO deck (30 slides) and Ch7 PDF (20 pages) each produce a complete 720p MP4 with narration.
 2. Audio and visuals stay in sync: every beat's visual change starts within 0.2 s of its audio.
 3. Zero lint errors in final renders; zero crashed scenes (fallbacks allowed, listed in `review.md`).
 4. Measured Claude tokens recorded in `metrics.csv` and within N1/N2.

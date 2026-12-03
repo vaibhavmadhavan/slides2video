@@ -1,0 +1,69 @@
+{
+  "$defs": {
+    "ClaimItem": {
+      "additionalProperties": false,
+      "properties": {
+        "beat": {
+          "title": "Beat",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "ok",
+            "soften",
+            "wrong",
+            "unsupported"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "rewrite": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rewrite"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        },
+        "escalate": {
+          "default": false,
+          "title": "Escalate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "beat",
+        "verdict"
+      ],
+      "title": "ClaimItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ClaimItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "title": "Claims",
+  "type": "object"
+}

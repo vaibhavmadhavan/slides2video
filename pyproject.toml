@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s2v"
+version = "0.1.0"
+description = "Turn a lecture deck (PPTX or PDF) into a narrated, Manim-animated explainer video"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6",
+  "jsonschema>=4.20",
+  "python-pptx>=1.0",
+  "pymupdf>=1.24.3",
+  "lxml>=5",
+  "numpy>=1.26",
+  "sympy>=1.12",
+  "pillow>=10",
+  "soundfile>=0.12",
+  "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+render = ["manim>=0.18", "av>=12", "networkx>=3", "imageio-ffmpeg>=0.5"]
+voice = ["kokoro>=0.9"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+s2v = "s2v.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["s2v*"]
+
+[tool.setuptools.package-data]
+s2v = ["*.pyi", "briefs/templates/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "manim: needs Manim installed",
+  "latex: needs a LaTeX install",
+  "e2e: end-to-end replay test",
+  "acceptance: real decks and real Claude usage; opt in with S2V_ACCEPTANCE=1",
+]
+filterwarnings = [
+  "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",
+]

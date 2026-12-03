@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "VisualItem": {
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "title": "Scene",
+          "type": "string"
+        },
+        "beat": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beat"
+        },
+        "kind": {
+          "enum": [
+            "ok",
+            "legibility",
+            "overlap",
+            "wrong_content",
+            "confusing"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene",
+        "kind"
+      ],
+      "title": "VisualItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/VisualItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "title": "Visual",
+  "type": "object"
+}

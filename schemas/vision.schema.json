@@ -1,0 +1,141 @@
+{
+  "$defs": {
+    "VisionEquation": {
+      "additionalProperties": false,
+      "properties": {
+        "latex": {
+          "title": "Latex",
+          "type": "string"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Box"
+        }
+      },
+      "required": [
+        "latex"
+      ],
+      "title": "VisionEquation",
+      "type": "object"
+    },
+    "VisionFigure": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 400,
+          "title": "Description",
+          "type": "string"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Box"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "VisionFigure",
+      "type": "object"
+    },
+    "VisionTable": {
+      "additionalProperties": false,
+      "properties": {
+        "rows": {
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "header": {
+          "default": true,
+          "title": "Header",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "rows"
+      ],
+      "title": "VisionTable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "slide": {
+      "title": "Slide",
+      "type": "integer"
+    },
+    "text": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Text",
+      "type": "array"
+    },
+    "equations": {
+      "items": {
+        "$ref": "#/$defs/VisionEquation"
+      },
+      "title": "Equations",
+      "type": "array"
+    },
+    "tables": {
+      "items": {
+        "$ref": "#/$defs/VisionTable"
+      },
+      "title": "Tables",
+      "type": "array"
+    },
+    "figures": {
+      "items": {
+        "$ref": "#/$defs/VisionFigure"
+      },
+      "title": "Figures",
+      "type": "array"
+    },
+    "illegible": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Illegible",
+      "type": "array"
+    }
+  },
+  "required": [
+    "slide"
+  ],
+  "title": "VisionSlide",
+  "type": "object"
+}

@@ -1,0 +1,390 @@
+{
+  "$defs": {
+    "Approval": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "plan_hash": {
+          "title": "Plan Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "at",
+        "plan_hash"
+      ],
+      "title": "Approval",
+      "type": "object"
+    },
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "slide",
+            "added"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "slides": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Slides",
+          "type": "array"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "enum": [
+                "bridge",
+                "intuition",
+                "example",
+                "restatement"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why"
+        }
+      },
+      "required": [
+        "text",
+        "source"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "CameraHint": {
+      "additionalProperties": false,
+      "properties": {
+        "move": {
+          "title": "Move",
+          "type": "string"
+        },
+        "target_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Hint"
+        }
+      },
+      "required": [
+        "move"
+      ],
+      "title": "CameraHint",
+      "type": "object"
+    },
+    "Continuity": {
+      "additionalProperties": false,
+      "properties": {
+        "uses": {
+          "items": {
+            "$ref": "#/$defs/ContinuityUse"
+          },
+          "title": "Uses",
+          "type": "array"
+        }
+      },
+      "title": "Continuity",
+      "type": "object"
+    },
+    "ContinuityUse": {
+      "additionalProperties": false,
+      "properties": {
+        "scene": {
+          "title": "Scene",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As"
+        }
+      },
+      "required": [
+        "scene",
+        "object"
+      ],
+      "title": "ContinuityUse",
+      "type": "object"
+    },
+    "LexSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "word": {
+          "title": "Word",
+          "type": "string"
+        },
+        "say": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Say"
+        },
+        "ipa": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ipa"
+        }
+      },
+      "required": [
+        "word"
+      ],
+      "title": "LexSuggestion",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "section": {
+          "title": "Section",
+          "type": "string"
+        },
+        "slides": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Slides",
+          "type": "array"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "goal": {
+          "title": "Goal",
+          "type": "string"
+        },
+        "diagram": {
+          "default": "none",
+          "enum": [
+            "reuse",
+            "redraw",
+            "none"
+          ],
+          "title": "Diagram",
+          "type": "string"
+        },
+        "custom": {
+          "default": false,
+          "title": "Custom",
+          "type": "boolean"
+        },
+        "continuity": {
+          "$ref": "#/$defs/Continuity"
+        },
+        "camera": {
+          "items": {
+            "$ref": "#/$defs/CameraHint"
+          },
+          "title": "Camera",
+          "type": "array"
+        },
+        "notes_for_writer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes For Writer"
+        },
+        "fallback": {
+          "anyOf": [
+            {
+              "const": "slide_image",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "type",
+        "goal"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "SectionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "scenes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Scenes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "scenes"
+      ],
+      "title": "SectionRef",
+      "type": "object"
+    },
+    "Skipped": {
+      "additionalProperties": false,
+      "properties": {
+        "slide": {
+          "title": "Slide",
+          "type": "integer"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slide",
+        "reason"
+      ],
+      "title": "Skipped",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "deck": {
+      "title": "Deck",
+      "type": "string"
+    },
+    "approved": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Approval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/SectionRef"
+      },
+      "title": "Sections",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    },
+    "skipped": {
+      "items": {
+        "$ref": "#/$defs/Skipped"
+      },
+      "title": "Skipped",
+      "type": "array"
+    },
+    "lexicon_suggestions": {
+      "items": {
+        "$ref": "#/$defs/LexSuggestion"
+      },
+      "title": "Lexicon Suggestions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "deck",
+    "sections",
+    "scenes"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

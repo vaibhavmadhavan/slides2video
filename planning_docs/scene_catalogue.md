@@ -38,7 +38,7 @@ Planner rules:
 
 ## 2. Frame, layout and style
 
-**Frame.** Manim default 16:9: 14.222 × 8 units, origin at centre. At 1080p, 1 unit = 135 px.
+**Frame.** Manim default 16:9: 14.222 × 8 units, origin at centre. At the default 720p, 1 unit = 90 px (135 px at 1080p). Sizes are in frame units, so they hold at any resolution.
 
 **Safe area.** Inset `margin_x` 0.6 and `margin_y` 0.4, giving x ∈ [-6.51, 6.51], y ∈ [-3.6, 3.6]. Nothing visible may leave it.
 
@@ -63,7 +63,7 @@ Planner rules:
 | `label` | 28 | 24 |
 | `caption` | 24 | 22 |
 
-Minimums are starting values. Calibrate in M3: check legibility on a 13" laptop at 1080p and on a phone at 720p, then fix the numbers here and in `style.yaml`.
+Minimums are starting values. Calibrate in M3: check legibility on a 13" laptop and on a phone at 720p, then fix the numbers here and in `style.yaml`.
 
 **Colour.** Specs name palette roles (`text`, `muted`, `accent1`..`accent5`, `highlight`), never hex. The schema rejects hex values.
 

@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "LexEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "say": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Say"
+        },
+        "ipa": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ipa"
+        }
+      },
+      "title": "LexEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "entries": {
+      "additionalProperties": {
+        "$ref": "#/$defs/LexEntry"
+      },
+      "title": "Entries",
+      "type": "object"
+    }
+  },
+  "title": "Lexicon",
+  "type": "object"
+}

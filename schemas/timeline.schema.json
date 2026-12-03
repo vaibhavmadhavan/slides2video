@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "TimelineBeat": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "audio_start": {
+          "title": "Audio Start",
+          "type": "number"
+        },
+        "audio_end": {
+          "title": "Audio End",
+          "type": "number"
+        },
+        "visual_start": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visual Start"
+        }
+      },
+      "required": [
+        "id",
+        "audio_start",
+        "audio_end"
+      ],
+      "title": "TimelineBeat",
+      "type": "object"
+    },
+    "TimelineScene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "title": "End",
+          "type": "number"
+        },
+        "slides": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Slides",
+          "type": "array"
+        },
+        "fallback": {
+          "default": false,
+          "title": "Fallback",
+          "type": "boolean"
+        },
+        "title": {
+          "default": "",
+          "title": "Title",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/TimelineBeat"
+          },
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "start",
+        "end",
+        "slides"
+      ],
+      "title": "TimelineScene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "fps": {
+      "title": "Fps",
+      "type": "integer"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/TimelineScene"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "fps"
+  ],
+  "title": "Timeline",
+  "type": "object"
+}
